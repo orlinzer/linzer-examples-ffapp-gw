@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "HealthController_healthz",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Gateway process is alive"
+          }
+        },
+        "summary": "Gateway process liveness probe",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "HealthController_readyz",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All downstream dependencies operational"
+          },
+          "503": {
+            "description": "One or more dependencies unreachable or down"
+          }
+        },
+        "summary": "Gateway readiness probe (checks Redis + Business Logic dependencies)",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "operationId": "MetaController_getMeta",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Verified system metadata"
+          }
+        },
+        "summary": "Return live Linzer Hub architecture and seed summary via Business Logic",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "operationId": "MetaController_getConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Public remote configuration"
+          }
+        },
+        "summary": "Return centralized feature flags, min client versions, and active legal versions",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/.well-known/security.txt": {
+      "get": {
+        "operationId": "WellKnownController_securityTxt",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "security.txt content"
+          }
+        },
+        "summary": "RFC 9116 security disclosure contact metadata",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    },
+    "/.well-known/jwks.json": {
+      "get": {
+        "operationId": "WellKnownController_jwks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "JWKS public key list"
+          }
+        },
+        "summary": "Public Ed25519 JWKS verification key set",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Linzer Hub Gateway API",
+    "description": "Public API Gateway for Linzer Examples Full Featured Application (Linzer Hub) powered by @ffapp/contracts.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "https://localhost:8443",
+      "description": "Local Nginx TLS Edge"
+    },
+    {
+      "url": "http://127.0.0.1:4000",
+      "description": "Direct Gateway Dev"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {}
+  }
+}

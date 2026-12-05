@@ -1,0 +1,44 @@
+{
+  "name": "linzer-examples-ffapp-gw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public API, OpenAPI 3.1, and WebSocket/SSE Gateway for Linzer Hub (zero direct DB access)",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint:boundaries": "depcruise --config .dependency-cruiser.cjs src",
+    "openapi:export": "tsx scripts/export-openapi.ts",
+    "test": "vitest run",
+    "verify": "npm run build && npm run typecheck && npm run lint:boundaries && npm test"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.0.1",
+    "@fastify/helmet": "^13.0.1",
+    "@ffapp/contracts": "file:../linzer-examples-ffapp-shared/packages/contracts",
+    "@nestjs/common": "^11.0.10",
+    "@nestjs/core": "^11.0.10",
+    "@nestjs/platform-fastify": "^11.0.10",
+    "@nestjs/swagger": "^11.0.5",
+    "fastify": "^5.2.2",
+    "ioredis": "^5.6.0",
+    "nestjs-pino": "^4.3.0",
+    "nestjs-zod": "^4.3.1",
+    "pino": "^9.6.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "undici": "^7.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "dependency-cruiser": "^16.9.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}
