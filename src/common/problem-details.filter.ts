@@ -51,12 +51,44 @@ export class GwProblemDetailsFilter implements ExceptionFilter {
       request.id ||
       'gw-unknown';
 
-    const detail =
+    const responseObj =
+      exception instanceof HttpException ? exception.getResponse() : null;
+
+    if (
+      responseObj &&
+      typeof responseObj === 'object' &&
+      typeof (responseObj as Record<string, unknown>)['error_code'] === 'string' &&
+      typeof (responseObj as Record<string, unknown>)['trace_id'] === 'string'
+    ) {
+      const rec = responseObj as Record<string, unknown>;
+      if (status === 429) {
+        void reply.header('retry-after', '60');
+      }
+      void reply.status(status).header('content-type', 'application/problem+json').send(rec);
+      return;
+    }
+
+    let retryAfter: string | undefined;
+    let detail =
       exception instanceof HttpException
         ? exception.message
         : exception instanceof Error
           ? exception.message
           : 'Unexpected gateway error';
+
+    if (responseObj && typeof responseObj === 'object') {
+      const rec = responseObj as Record<string, unknown>;
+      if (typeof rec['detail'] === 'string') {
+        detail = rec['detail'];
+      } else if (typeof rec['message'] === 'string') {
+        detail = rec['message'];
+      } else if (Array.isArray(rec['message'])) {
+        detail = rec['message'].join('; ');
+      }
+      if (typeof rec['retry_after'] === 'number' || typeof rec['retry_after'] === 'string') {
+        retryAfter = String(rec['retry_after']);
+      }
+    }
 
     const title = HttpStatus[status]
       ? String(HttpStatus[status]).replace(/_/g, ' ')
@@ -72,6 +104,9 @@ export class GwProblemDetailsFilter implements ExceptionFilter {
       trace_id: traceId,
     });
 
+    if (retryAfter) {
+      void reply.header('retry-after', retryAfter);
+    }
     void reply.status(status).header('content-type', 'application/problem+json').send(body);
   }
 }

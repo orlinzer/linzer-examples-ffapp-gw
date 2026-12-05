@@ -93,6 +93,623 @@
           "WellKnown"
         ]
       }
+    },
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "AuthController_csrf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "CSRF token set"
+          }
+        },
+        "summary": "Issue CSRF double-submit cookie token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Registered and authenticated"
+          }
+        },
+        "summary": "Register user with Argon2id password & email verification",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated session issued"
+          }
+        },
+        "summary": "Sign in with email/password + optional TOTP/recovery code",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Rotated access & refresh tokens"
+          }
+        },
+        "summary": "Rotate refresh token (revokes entire session family on reuse)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Logged out cleanly"
+          }
+        },
+        "summary": "Revoke current session and clear cookies",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/guest": {
+      "post": {
+        "operationId": "AuthController_guest",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Guest session issued"
+          }
+        },
+        "summary": "Create unauthenticated guest workspace session",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/guest/migrate": {
+      "post": {
+        "operationId": "AuthController_migrateGuest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Guest migrated cleanly"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upgrade active guest user to registered account atomically",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/verify-email": {
+      "post": {
+        "operationId": "AuthController_verifyEmail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Email verified"
+          }
+        },
+        "summary": "Verify account email token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/password-reset/request": {
+      "post": {
+        "operationId": "AuthController_requestPasswordReset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Reset email queued"
+          }
+        },
+        "summary": "Request expiring single-use password reset token via Mailpit",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/password-reset/confirm": {
+      "post": {
+        "operationId": "AuthController_confirmPasswordReset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Password reset & sessions revoked"
+          }
+        },
+        "summary": "Reset password and invalidate all existing sessions",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/sms-otp/request": {
+      "post": {
+        "operationId": "AuthController_requestSmsOtp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "SMS OTP dispatched to dev sink"
+          }
+        },
+        "summary": "Normalize phone to E.164 & dispatch velocity-capped SMS OTP",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/sms-otp/verify": {
+      "post": {
+        "operationId": "AuthController_verifySmsOtp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Phone verified"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify E.164 SMS OTP code for authenticated user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/mfa/totp/setup": {
+      "post": {
+        "operationId": "AuthController_setupTotp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "TOTP setup secret & recovery codes returned"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate encrypted TOTP secret & single-use recovery codes",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/mfa/totp/verify": {
+      "post": {
+        "operationId": "AuthController_verifyTotp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "MFA activated"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Activate pending TOTP MFA enrollment",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/mfa/totp/disable": {
+      "post": {
+        "operationId": "AuthController_disableTotp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "MFA disabled"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Disable TOTP MFA with current code",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/mfa/recovery/regenerate": {
+      "post": {
+        "operationId": "AuthController_regenerateRecoveryCodes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "New recovery codes generated"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Regenerate hashed single-use MFA recovery codes",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/passkeys/register/options": {
+      "post": {
+        "operationId": "AuthController_passkeyRegisterOptions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Passkey registration options issued"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Issue WebAuthn Passkey registration challenge",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/passkeys/register/verify": {
+      "post": {
+        "operationId": "AuthController_passkeyRegisterVerify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Passkey registered"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Register WebAuthn Passkey public credential",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/passkeys/login/options": {
+      "post": {
+        "operationId": "AuthController_passkeyLoginOptions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Passkey login options issued"
+          }
+        },
+        "summary": "Issue WebAuthn Passkey sign-in challenge",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/passkeys/login/verify": {
+      "post": {
+        "operationId": "AuthController_passkeyLoginVerify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Passkey sign-in succeeded"
+          }
+        },
+        "summary": "Verify Passkey signature and establish session",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/oauth/{provider}/start": {
+      "get": {
+        "operationId": "AuthController_startOAuth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "PKCE authorization URL & signed state"
+          }
+        },
+        "summary": "Start OAuth 2.0 / Mock OIDC PKCE authorization flow",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/oauth/{provider}/callback": {
+      "post": {
+        "operationId": "AuthController_completeOAuth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OAuth session established"
+          }
+        },
+        "summary": "Complete OAuth 2.0 / Mock OIDC PKCE callback",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "AccountController_getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated user profile"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return authenticated user profile, memberships & MFA status",
+        "tags": [
+          "Account & RBAC"
+        ]
+      },
+      "patch": {
+        "operationId": "AccountController_updateMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Updated profile"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update profile, preferences, notifications or trigger email change",
+        "tags": [
+          "Account & RBAC"
+        ]
+      },
+      "delete": {
+        "operationId": "AccountController_deleteMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Account deleted"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Self-service in-app account deletion & PII purge",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/sessions": {
+      "get": {
+        "operationId": "AccountController_listSessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Active session list"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active sessions and devices for the current user",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/sessions/{id}": {
+      "delete": {
+        "operationId": "AccountController_revokeSession",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Session(s) revoked"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke a single device session or use id=all to Sign Out Everywhere",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/identities": {
+      "get": {
+        "operationId": "AccountController_listIdentities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Linked identities"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List linked external OAuth identities",
+        "tags": [
+          "Account & RBAC"
+        ]
+      },
+      "post": {
+        "operationId": "AccountController_linkIdentity",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Identity linked"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Link an additional external OAuth identity",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/identities/{id}": {
+      "delete": {
+        "operationId": "AccountController_unlinkIdentity",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Identity unlinked"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unlink an external identity (blocks removing sole credential)",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/export": {
+      "post": {
+        "operationId": "AccountController_startExport",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Export job status returned"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Trigger async BullMQ GDPR JSON/CSV portability export",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/me/export/{id}": {
+      "get": {
+        "operationId": "AccountController_getExport",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "GDPR export job result"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Check GDPR export job status & download payloads",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/account-deletion/request": {
+      "post": {
+        "operationId": "AccountController_requestPublicDeletion",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Deletion confirmation token dispatched via Mailpit"
+          }
+        },
+        "summary": "Public unauthenticated account deletion confirmation request",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/account-deletion/confirm": {
+      "post": {
+        "operationId": "AccountController_confirmPublicDeletion",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Account deleted via public confirmation flow"
+          }
+        },
+        "summary": "Confirm public account deletion request via single-use token",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rbac-check": {
+      "get": {
+        "operationId": "AccountController_checkWorkspaceRbac",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Permission allowed"
+          },
+          "403": {
+            "description": "Forbidden by RBAC/ABAC matrix"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify server-side RBAC/ABAC authorization on a workspace action",
+        "tags": [
+          "Account & RBAC"
+        ]
+      }
     }
   },
   "info": {

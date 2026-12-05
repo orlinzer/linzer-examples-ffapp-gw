@@ -1,8 +1,10 @@
 import { HttpException, Inject, Injectable, OnModuleDestroy, ServiceUnavailableException } from '@nestjs/common';
 import {
+  JwksResponseSchema,
   PublicConfigResponseSchema,
   ReadinessResponseSchema,
   SystemMetaResponseSchema,
+  type JwksResponse,
   type PublicConfigResponse,
   type ReadinessResponse,
   type SystemMetaResponse,
@@ -15,6 +17,16 @@ export const BL_CLIENT_CONFIG = Symbol('BL_CLIENT_CONFIG');
 export interface BlClientConfig {
   baseUrl: string;
   internalToken: string;
+}
+
+export interface InternalForwardContext {
+  requestId?: string;
+  traceparent?: string;
+  userId?: string;
+  sessionId?: string;
+  isAdmin?: boolean;
+  clientIp?: string;
+  userAgent?: string;
 }
 
 @Injectable()
@@ -33,38 +45,84 @@ export class BlClient implements OnModuleDestroy {
     this.token = config.internalToken;
   }
 
-  async getReadyz(traceCtx?: { requestId?: string; traceparent?: string }): Promise<ReadinessResponse> {
-    return this.requestJson('/internal/v1/readyz', ReadinessResponseSchema, traceCtx, true);
+  async getReadyz(traceCtx?: InternalForwardContext): Promise<ReadinessResponse> {
+    return this.request('GET', '/internal/v1/readyz', {
+      schema: ReadinessResponseSchema,
+      ctx: traceCtx,
+      allow503: true,
+    });
   }
 
-  async getMeta(traceCtx?: { requestId?: string; traceparent?: string }): Promise<SystemMetaResponse> {
-    return this.requestJson('/internal/v1/meta', SystemMetaResponseSchema, traceCtx);
+  async getMeta(traceCtx?: InternalForwardContext): Promise<SystemMetaResponse> {
+    return this.request('GET', '/internal/v1/meta', {
+      schema: SystemMetaResponseSchema,
+      ctx: traceCtx,
+    });
   }
 
-  async getConfig(traceCtx?: { requestId?: string; traceparent?: string }): Promise<PublicConfigResponse> {
-    return this.requestJson('/internal/v1/config', PublicConfigResponseSchema, traceCtx);
+  async getConfig(traceCtx?: InternalForwardContext): Promise<PublicConfigResponse> {
+    return this.request('GET', '/internal/v1/config', {
+      schema: PublicConfigResponseSchema,
+      ctx: traceCtx,
+    });
   }
 
-  private async requestJson<T>(
+  async getJwks(traceCtx?: InternalForwardContext): Promise<JwksResponse> {
+    return this.request('GET', '/internal/v1/jwks', {
+      schema: JwksResponseSchema,
+      ctx: traceCtx,
+    });
+  }
+
+  async forwardJson<T = unknown>(
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     path: string,
-    schema: z.ZodType<T>,
-    traceCtx?: { requestId?: string; traceparent?: string },
-    allow503 = false,
+    opts?: {
+      body?: unknown;
+      ctx?: InternalForwardContext;
+    },
+  ): Promise<T> {
+    return this.request<T>(method, path, {
+      body: opts?.body,
+      ctx: opts?.ctx,
+    });
+  }
+
+  private async request<T>(
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    path: string,
+    opts?: {
+      schema?: z.ZodType<T>;
+      body?: unknown;
+      ctx?: InternalForwardContext;
+      allow503?: boolean;
+    },
   ): Promise<T> {
     try {
+      const ctx = opts?.ctx;
       const headers: Record<string, string> = {
         accept: 'application/json',
         'x-internal-service-token': this.token,
-        'x-request-id': traceCtx?.requestId ?? 'gw-internal',
+        'x-request-id': ctx?.requestId ?? 'gw-internal',
       };
-      if (traceCtx?.traceparent) {
-        headers['traceparent'] = traceCtx.traceparent;
+      if (ctx?.traceparent) headers['traceparent'] = ctx.traceparent;
+      if (ctx?.userId) headers['x-auth-user-id'] = ctx.userId;
+      if (ctx?.sessionId) headers['x-auth-session-id'] = ctx.sessionId;
+      if (ctx?.isAdmin !== undefined) headers['x-auth-is-admin'] = ctx.isAdmin ? 'true' : 'false';
+      if (ctx?.clientIp) headers['x-forwarded-for'] = ctx.clientIp;
+      if (ctx?.userAgent) headers['user-agent'] = ctx.userAgent;
+
+      let encodedBody: string | undefined;
+      if (opts?.body !== undefined && method !== 'GET') {
+        headers['content-type'] = 'application/json';
+        encodedBody = JSON.stringify(opts.body);
       }
 
       const res = await this.pool.request({
         path: `${this.basePath}${path}`,
-        method: 'GET',
+        method,
         headers,
+        body: encodedBody,
         headersTimeout: 5000,
         bodyTimeout: 15000,
       });
@@ -72,7 +130,7 @@ export class BlClient implements OnModuleDestroy {
       const text = await res.body.text();
       const parsedBody = text ? (JSON.parse(text) as unknown) : null;
 
-      if (res.statusCode >= 400 && !(allow503 && res.statusCode === 503)) {
+      if (res.statusCode >= 400 && !(opts?.allow503 && res.statusCode === 503)) {
         throw new HttpException(
           typeof parsedBody === 'object' && parsedBody !== null
             ? (parsedBody as Record<string, unknown>)
@@ -81,7 +139,7 @@ export class BlClient implements OnModuleDestroy {
         );
       }
 
-      return schema.parse(parsedBody);
+      return opts?.schema ? opts.schema.parse(parsedBody) : (parsedBody as T);
     } catch (err) {
       if (err instanceof HttpException) {
         throw err;
