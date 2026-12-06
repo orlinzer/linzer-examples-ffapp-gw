@@ -19,6 +19,7 @@
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^11.0.1",
     "@fastify/helmet": "^13.0.1",
+    "@fastify/websocket": "^11.3.8",
     "@ffapp/contracts": "file:../linzer-examples-ffapp-shared/packages/contracts",
     "@nestjs/common": "^11.0.10",
     "@nestjs/core": "^11.0.10",

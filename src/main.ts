@@ -2,11 +2,13 @@ import 'reflect-metadata';
 import fastifyCookie from '@fastify/cookie';
 import fastifyCors from '@fastify/cors';
 import fastifyHelmet from '@fastify/helmet';
+import fastifyWebsocket from '@fastify/websocket';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Logger } from 'nestjs-pino';
 import { AppModule, type AppModuleOverrides } from './app.module';
 import { parseGwEnv, type GwEnv } from './config/env.schema';
+import { RealtimeService } from './modules/realtime/realtime.service';
 import { buildOpenApiDocument } from './openapi';
 
 export async function createGatewayApp(
@@ -16,7 +18,7 @@ export async function createGatewayApp(
   const env = envInput ?? parseGwEnv(process.env);
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.register(env, overrides),
-    new FastifyAdapter({ bodyLimit: 1_048_576 }),
+    new FastifyAdapter({ bodyLimit: 10_485_760 }),
     { bufferLogs: true },
   );
 
@@ -30,6 +32,7 @@ export async function createGatewayApp(
     .filter(Boolean);
 
   await app.register(fastifyCookie);
+  await app.register(fastifyWebsocket);
   await app.register(fastifyHelmet, {
     contentSecurityPolicy: false,
     frameguard: { action: 'deny' },
@@ -40,6 +43,14 @@ export async function createGatewayApp(
   });
 
   const fastify = app.getHttpAdapter().getInstance();
+  fastify.addContentTypeParser(
+    ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf', 'application/octet-stream', 'text/plain', 'text/markdown'],
+    { parseAs: 'buffer' },
+    (_req: unknown, body: Buffer, done: (err: Error | null, value?: Buffer) => void) => {
+      done(null, body);
+    },
+  );
+  app.get(RealtimeService).registerWsRoute(fastify);
   const openApiDoc = buildOpenApiDocument(app, env.APP_VERSION);
   fastify.get('/api/v1/openapi.json', async () => openApiDoc);
 

@@ -80,12 +80,72 @@ export class BlClient implements OnModuleDestroy {
     opts?: {
       body?: unknown;
       ctx?: InternalForwardContext;
+      extraHeaders?: Record<string, string>;
     },
   ): Promise<T> {
     return this.request<T>(method, path, {
       body: opts?.body,
       ctx: opts?.ctx,
+      extraHeaders: opts?.extraHeaders,
     });
+  }
+
+  async forwardRaw(
+    method: 'GET' | 'PUT',
+    path: string,
+    opts?: {
+      body?: Buffer;
+      contentType?: string;
+      ctx?: InternalForwardContext;
+    },
+  ): Promise<{ status: number; headers: Record<string, string | string[] | undefined>; buffer: Buffer }> {
+    try {
+      const ctx = opts?.ctx;
+      const headers: Record<string, string> = {
+        'x-internal-service-token': this.token,
+        'x-request-id': ctx?.requestId ?? 'gw-internal',
+      };
+      if (ctx?.traceparent) headers['traceparent'] = ctx.traceparent;
+      if (ctx?.userId) headers['x-auth-user-id'] = ctx.userId;
+      if (ctx?.sessionId) headers['x-auth-session-id'] = ctx.sessionId;
+      if (ctx?.isAdmin !== undefined) headers['x-auth-is-admin'] = ctx.isAdmin ? 'true' : 'false';
+      if (ctx?.clientIp) headers['x-forwarded-for'] = ctx.clientIp;
+      if (opts?.contentType) headers['content-type'] = opts.contentType;
+
+      const res = await this.pool.request({
+        path: `${this.basePath}${path}`,
+        method,
+        headers,
+        body: opts?.body,
+        headersTimeout: 5000,
+        bodyTimeout: 15000,
+      });
+
+      const arr = await res.body.arrayBuffer();
+      const buffer = Buffer.from(arr);
+      if (res.statusCode >= 400) {
+        let parsedBody: unknown = null;
+        try {
+          parsedBody = JSON.parse(buffer.toString('utf8'));
+        } catch {
+          parsedBody = null;
+        }
+        throw new HttpException(
+          typeof parsedBody === 'object' && parsedBody !== null
+            ? (parsedBody as Record<string, unknown>)
+            : { message: `Business logic returned HTTP ${res.statusCode}` },
+          res.statusCode,
+        );
+      }
+      return { status: res.statusCode, headers: res.headers, buffer };
+    } catch (err) {
+      if (err instanceof HttpException) {
+        throw err;
+      }
+      throw new ServiceUnavailableException(
+        err instanceof Error ? `Business logic unreachable: ${err.message}` : 'Business logic unreachable',
+      );
+    }
   }
 
   private async request<T>(
@@ -95,6 +155,7 @@ export class BlClient implements OnModuleDestroy {
       schema?: z.ZodType<T>;
       body?: unknown;
       ctx?: InternalForwardContext;
+      extraHeaders?: Record<string, string>;
       allow503?: boolean;
     },
   ): Promise<T> {
@@ -104,6 +165,7 @@ export class BlClient implements OnModuleDestroy {
         accept: 'application/json',
         'x-internal-service-token': this.token,
         'x-request-id': ctx?.requestId ?? 'gw-internal',
+        ...(opts?.extraHeaders ?? {}),
       };
       if (ctx?.traceparent) headers['traceparent'] = ctx.traceparent;
       if (ctx?.userId) headers['x-auth-user-id'] = ctx.userId;

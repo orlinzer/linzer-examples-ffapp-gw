@@ -710,6 +710,776 @@
           "Account & RBAC"
         ]
       }
+    },
+    "/api/v1/changelog": {
+      "get": {
+        "operationId": "WorkspaceController_getChangelog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Release What is New changelog feed",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/public/workspaces/{slug}": {
+      "get": {
+        "operationId": "WorkspaceController_getPublicHub",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public workspace hub & public items feed for SSR/SEO",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces": {
+      "get": {
+        "operationId": "WorkspaceController_listWorkspaces",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List workspaces the authenticated user belongs to",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "post": {
+        "operationId": "WorkspaceController_createWorkspace",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a multi-tenant workspace",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}": {
+      "patch": {
+        "operationId": "WorkspaceController_updateWorkspace",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update workspace metadata or public hub visibility",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "delete": {
+        "operationId": "WorkspaceController_deleteWorkspace",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Soft-delete a workspace",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/invites": {
+      "post": {
+        "operationId": "WorkspaceController_inviteMember",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an expiring workspace membership invite",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/invites/{token}/accept": {
+      "post": {
+        "operationId": "WorkspaceController_acceptInvite",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept a workspace invitation token",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items": {
+      "get": {
+        "operationId": "WorkspaceController_listItems",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Search and cursor-paginate workspace items",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "post": {
+        "operationId": "WorkspaceController_createItem",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a workspace item with sanitized Markdown and Idempotency-Key support",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}": {
+      "get": {
+        "operationId": "WorkspaceController_getItem",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Fetch item detail and ETag",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "patch": {
+        "operationId": "WorkspaceController_updateItem",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update workspace item enforcing optimistic ETag (If-Match -> 412)",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "delete": {
+        "operationId": "WorkspaceController_softDeleteItem",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Soft-delete item to workspace Recycle Bin",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/trash": {
+      "get": {
+        "operationId": "WorkspaceController_listTrash",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List soft-deleted items in workspace Recycle Bin",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "delete": {
+        "operationId": "WorkspaceController_emptyTrash",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Permanently empty workspace Recycle Bin",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/restore": {
+      "post": {
+        "operationId": "WorkspaceController_restoreItem",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Restore soft-deleted item from Trash",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/saved-searches": {
+      "get": {
+        "operationId": "WorkspaceController_listSavedSearches",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List saved search presets",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "post": {
+        "operationId": "WorkspaceController_createSavedSearch",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Save a search filter preset",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/saved-searches/{sid}": {
+      "delete": {
+        "operationId": "WorkspaceController_deleteSavedSearch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a saved search preset",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/comments": {
+      "get": {
+        "operationId": "WorkspaceController_listComments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List threaded item comments",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "post": {
+        "operationId": "WorkspaceController_createComment",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Post item comment with @mentions",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/reactions": {
+      "get": {
+        "operationId": "WorkspaceController_listReactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List item emoji reactions",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "post": {
+        "operationId": "WorkspaceController_toggleReaction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Toggle item reaction emoji",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/activity": {
+      "get": {
+        "operationId": "WorkspaceController_listActivity",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List chronological item activity stream",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/pdf": {
+      "get": {
+        "operationId": "WorkspaceController_exportPdf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Export workspace item as ISO-32000 PDF",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/users/{uid}/follow": {
+      "post": {
+        "operationId": "WorkspaceController_followUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Follow user for follower-visibility items",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      },
+      "delete": {
+        "operationId": "WorkspaceController_unfollowUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unfollow user",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/media/presign": {
+      "post": {
+        "operationId": "WorkspaceController_presignMedia",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create quarantined media upload target",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/media/{id}/upload": {
+      "put": {
+        "operationId": "WorkspaceController_uploadMedia",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload raw media bytes into MinIO quarantine bucket",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/media/{id}/complete": {
+      "post": {
+        "operationId": "WorkspaceController_completeMedia",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Trigger BullMQ media quarantine scan, EXIF strip & BlurHash generation",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/media": {
+      "get": {
+        "operationId": "WorkspaceController_listMedia",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List media assets for workspace or item",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/media/{id}/download": {
+      "get": {
+        "operationId": "WorkspaceController_downloadMedia",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Download clean malware-scanned & EXIF-stripped media (403 while quarantined or infected)",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/imports": {
+      "post": {
+        "operationId": "WorkspaceController_createImport",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Queue async CSV/JSON bulk item import via BullMQ",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}": {
+      "get": {
+        "operationId": "WorkspaceController_getJob",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Poll async BullMQ import/export job status & progress",
+        "tags": [
+          "Workspaces, Items, Media & Collaboration"
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "AdminController_listUsers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: list active platform users",
+        "tags": [
+          "Admin Console (Stage 3: Users, Workspaces & Hash-Chained Audit Logs)"
+        ]
+      }
+    },
+    "/api/v1/admin/workspaces": {
+      "get": {
+        "operationId": "AdminController_listWorkspaces",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: list active tenant workspaces",
+        "tags": [
+          "Admin Console (Stage 3: Users, Workspaces & Hash-Chained Audit Logs)"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "AdminController_listAuditLogs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: inspect hash-chained audit logs",
+        "tags": [
+          "Admin Console (Stage 3: Users, Workspaces & Hash-Chained Audit Logs)"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs/verify": {
+      "get": {
+        "operationId": "AdminController_verifyAuditChain",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: cryptographically verify audit_logs SHA-256 hash chain",
+        "tags": [
+          "Admin Console (Stage 3: Users, Workspaces & Hash-Chained Audit Logs)"
+        ]
+      }
+    },
+    "/api/v1/auth/ws-ticket": {
+      "post": {
+        "operationId": "RealtimeController_issueTicket",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Issue short-lived (60s) ticket for WebSocket Desktop/Mobile connections",
+        "tags": [
+          "Realtime WebSocket & SSE"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/events": {
+      "get": {
+        "operationId": "RealtimeController_streamEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Server-Sent Events fallback stream for workspace updates",
+        "tags": [
+          "Realtime WebSocket & SSE"
+        ]
+      }
     }
   },
   "info": {

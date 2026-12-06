@@ -23,7 +23,16 @@ import {
   type RedisHealthPort,
 } from './modules/health/health.controller';
 import { MetaController } from './modules/meta/meta.controller';
+import { AdminController } from './modules/admin/admin.controller';
+import { RealtimeController } from './modules/realtime/realtime.controller';
+import { GW_REALTIME_CONFIG, RealtimeService } from './modules/realtime/realtime.service';
 import { WellKnownController } from './modules/wellknown/wellknown.controller';
+import {
+  GW_IDEMPOTENCY_STORE,
+  IdempotencyInterceptor,
+  RedisIdempotencyStoreAdapter,
+} from './modules/workspace/idempotency.interceptor';
+import { WorkspaceController } from './modules/workspace/workspace.controller';
 
 export interface AppModuleOverrides {
   redisPing?: RedisHealthPort;
@@ -64,6 +73,9 @@ export class AppModule {
         WellKnownController,
         AuthController,
         AccountController,
+        WorkspaceController,
+        AdminController,
+        RealtimeController,
       ],
       providers: [
         {
@@ -89,11 +101,21 @@ export class AppModule {
           provide: GW_RATE_LIMITER,
           useFactory: () => overrides?.rateLimiter ?? new RedisRateLimiterAdapter(env.REDIS_URL, env.NODE_ENV),
         },
+        {
+          provide: GW_IDEMPOTENCY_STORE,
+          useFactory: () => new RedisIdempotencyStoreAdapter(env.REDIS_URL, env.NODE_ENV),
+        },
+        {
+          provide: GW_REALTIME_CONFIG,
+          useValue: { redisUrl: env.REDIS_URL, nodeEnv: env.NODE_ENV },
+        },
         ...(overrides?.jwksFetch
           ? [{ provide: JWKS_FETCH_PORT, useValue: overrides.jwksFetch }]
           : []),
         BlClient,
         JwksVerifierService,
+        IdempotencyInterceptor,
+        RealtimeService,
         { provide: APP_GUARD, useClass: CsrfGuard },
         { provide: APP_GUARD, useClass: RateLimitGuard },
         { provide: APP_FILTER, useClass: GwProblemDetailsFilter },
