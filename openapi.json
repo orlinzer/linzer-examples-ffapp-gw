@@ -2651,6 +2651,184 @@
           "Operations, Flags, Analytics & Replays (Stage 6)"
         ]
       }
+    },
+    "/api/v1/workspaces/{wid}/ai/settings": {
+      "get": {
+        "operationId": "AiController_getSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return active AI inference provider disclosure, EU AI Act Art 50 notice & token quota",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/threads": {
+      "get": {
+        "operationId": "AiController_listThreads",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List AI conversation threads for current user and workspace",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/threads/{tid}": {
+      "get": {
+        "operationId": "AiController_getThreadMessages",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Load ordered messages and citations for an AI thread",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      },
+      "delete": {
+        "operationId": "AiController_deleteThread",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Permanently delete an AI chat thread and message history (NFR-PRV-002 / FR-AI-002)",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/approvals": {
+      "get": {
+        "operationId": "AiController_listApprovals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List HITL tool approval requests for workspace AI assistant",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/approvals/{aid}": {
+      "post": {
+        "operationId": "AiController_decideApproval",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve or reject a pending HITL write tool call (FR-AI-003)",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/messages/{mid}/feedback": {
+      "post": {
+        "operationId": "AiController_submitFeedback",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit thumbs-up (+1) or thumbs-down (-1) quality feedback (FR-AI-005)",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/reindex": {
+      "post": {
+        "operationId": "AiController_reindex",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Re-index workspace items into pgvector + FTS chunks",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/ai/chat": {
+      "post": {
+        "operationId": "AiController_streamChat",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stream tenant-isolated RAG AI response over SSE with provenance & citations (FR-AI-001/004/005)",
+        "tags": [
+          "AI Assistant & Tenant RAG (Stage 7A)"
+        ]
+      }
     }
   },
   "info": {

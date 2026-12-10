@@ -33,6 +33,7 @@ import {
 } from './modules/observability/metrics';
 import { OpsController } from './modules/ops/ops.controller';
 import { AdminController } from './modules/admin/admin.controller';
+import { AiController } from './modules/ai/ai.controller';
 import { BillingController } from './modules/billing/billing.controller';
 import { RealtimeController } from './modules/realtime/realtime.controller';
 import { Stage4Controller } from './modules/stage4/stage4.controller';
@@ -93,6 +94,7 @@ export class AppModule {
         Stage4Controller,
         BillingController,
         OpsController,
+        AiController,
       ],
       providers: [
         {

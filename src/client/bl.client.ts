@@ -103,6 +103,70 @@ export class BlClient implements OnModuleDestroy {
     });
   }
 
+  async forwardSsePost(
+    path: string,
+    body: unknown,
+    ctx?: InternalForwardContext,
+  ): Promise<AsyncIterable<Uint8Array>> {
+    if (!this.circuitBreaker.canAttempt()) {
+      throw new ServiceUnavailableException('Business logic circuit breaker is open.');
+    }
+    try {
+      const headers: Record<string, string> = {
+        accept: 'text/event-stream',
+        'content-type': 'application/json',
+        'x-internal-service-token': this.token,
+        'x-request-id': ctx?.requestId ?? 'gw-internal',
+      };
+      if (ctx?.traceparent) headers['traceparent'] = ctx.traceparent;
+      if (ctx?.userId) headers['x-auth-user-id'] = ctx.userId;
+      if (ctx?.sessionId) headers['x-auth-session-id'] = ctx.sessionId;
+      if (ctx?.isAdmin !== undefined) headers['x-auth-is-admin'] = ctx.isAdmin ? 'true' : 'false';
+      if (ctx?.clientIp) headers['x-forwarded-for'] = ctx.clientIp;
+
+      const res = await this.pool.request({
+        path: `${this.basePath}${path}`,
+        method: 'POST',
+        headers,
+        body: JSON.stringify(body),
+        headersTimeout: 10000,
+        bodyTimeout: 30000,
+      });
+
+      if (res.statusCode >= 400) {
+        if (res.statusCode >= 500) {
+          this.circuitBreaker.recordFailure();
+        } else {
+          this.circuitBreaker.recordSuccess();
+        }
+        const text = await res.body.text();
+        let parsedBody: unknown = null;
+        try {
+          parsedBody = text ? (JSON.parse(text) as unknown) : null;
+        } catch {
+          parsedBody = null;
+        }
+        throw new HttpException(
+          typeof parsedBody === 'object' && parsedBody !== null
+            ? (parsedBody as Record<string, unknown>)
+            : { message: `Business logic returned HTTP ${res.statusCode}` },
+          res.statusCode,
+        );
+      }
+
+      this.circuitBreaker.recordSuccess();
+      return res.body as AsyncIterable<Uint8Array>;
+    } catch (err) {
+      if (err instanceof HttpException) {
+        throw err;
+      }
+      this.circuitBreaker.recordFailure();
+      throw new ServiceUnavailableException(
+        err instanceof Error ? `Business logic unreachable: ${err.message}` : 'Business logic unreachable',
+      );
+    }
+  }
+
   async forwardRaw(
     method: 'GET' | 'PUT',
     path: string,
