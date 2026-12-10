@@ -1,5 +1,5 @@
 import { Inject, Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import type { WsEventEnvelope } from '@ffapp/contracts';
+import { RtcSignalPayloadSchema, type RtcSignalPayload, type WsEventEnvelope } from '@ffapp/contracts';
 import type { FastifyInstance } from 'fastify';
 import Redis from 'ioredis';
 import crypto from 'node:crypto';
@@ -109,6 +109,44 @@ export class RealtimeService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  private relayRtcSignal(
+    wid: string,
+    senderSocket: WsClientSocket,
+    senderUserId: string,
+    signal: RtcSignalPayload,
+  ): void {
+    const ev: WsEventEnvelope = {
+      event_id: crypto.randomUUID(),
+      type: 'rtc.signal',
+      tenant_id: wid,
+      timestamp: new Date().toISOString(),
+      payload: {
+        ...signal,
+        sender_user_id: senderUserId,
+      },
+    };
+    const history = this.eventRing.get(wid) ?? [];
+    history.push(ev);
+    if (history.length > 50) history.shift();
+    this.eventRing.set(wid, history);
+
+    const serialized = JSON.stringify(ev);
+    const conns = this.socketsByWorkspace.get(wid);
+    if (conns) {
+      for (const entry of conns) {
+        if (entry.ws === senderSocket || entry.ws.readyState !== 1) continue;
+        if (signal.target_user_id && entry.userId !== signal.target_user_id) continue;
+        entry.ws.send(serialized);
+      }
+    }
+    const sse = this.sseListeners.get(wid);
+    if (sse) {
+      for (const cb of sse) {
+        cb(ev);
+      }
+    }
+  }
+
   registerWsRoute(fastify: FastifyInstance): void {
     const self = this;
     fastify.get('/ws', { websocket: true }, (rawSocket, req) => {
@@ -209,6 +247,20 @@ export class RealtimeService implements OnModuleInit, OnModuleDestroy {
           const text = String(raw ?? '');
           if (text === 'ping' && socket.readyState === 1) {
             socket.send('pong');
+            return;
+          }
+          if (text.startsWith('{') && activeWid && connEntry) {
+            try {
+              const msg = JSON.parse(text) as { type?: unknown; payload?: unknown };
+              if (msg.type === 'rtc.signal') {
+                const parsed = RtcSignalPayloadSchema.safeParse(msg.payload);
+                if (parsed.success) {
+                  self.relayRtcSignal(activeWid, socket, connEntry.userId, parsed.data);
+                }
+              }
+            } catch {
+              // Ignore malformed JSON frames
+            }
           }
         });
       });

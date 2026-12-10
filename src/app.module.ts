@@ -36,6 +36,7 @@ import { AdminController } from './modules/admin/admin.controller';
 import { AiController } from './modules/ai/ai.controller';
 import { BillingController } from './modules/billing/billing.controller';
 import { RealtimeController } from './modules/realtime/realtime.controller';
+import { RtcController } from './modules/rtc/rtc.controller';
 import { Stage4Controller } from './modules/stage4/stage4.controller';
 import { GW_REALTIME_CONFIG, RealtimeService } from './modules/realtime/realtime.service';
 import { AdsPolicyController } from './modules/wellknown/ads-policy.controller';
@@ -95,6 +96,7 @@ export class AppModule {
         BillingController,
         OpsController,
         AiController,
+        RtcController,
       ],
       providers: [
         {

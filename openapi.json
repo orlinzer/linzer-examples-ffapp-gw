@@ -2829,6 +2829,164 @@
           "AI Assistant & Tenant RAG (Stage 7A)"
         ]
       }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms": {
+      "get": {
+        "operationId": "RtcController_listRooms",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active WebRTC rooms in workspace (FR-RTC-003)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      },
+      "post": {
+        "operationId": "RtcController_createRoom",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a WebRTC room mapped to LiveKit SFU & coturn (ARC-012)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/token": {
+      "post": {
+        "operationId": "RtcController_issueJoinToken",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Issue LiveKit room JWT, ephemeral coturn HMAC credentials & late-joiner recording banner (ARC-012, FR-RTC-005)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/recording-consent": {
+      "post": {
+        "operationId": "RtcController_recordConsent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Record or revoke explicit participant consent for recording or AI transcription (FR-RTC-005)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/recording": {
+      "post": {
+        "operationId": "RtcController_toggleRecording",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start or stop room recording/transcription (requires 100% active participant consent)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/qos": {
+      "post": {
+        "operationId": "RtcController_ingestQos",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Report WebRTC getStats() QoS sample and receive adaptive simulcast / ICE restart guidance (NFR-PERF-004)",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/leave": {
+      "post": {
+        "operationId": "RtcController_leaveRoom",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Leave an active WebRTC room",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/rtc/rooms/{id}/end": {
+      "post": {
+        "operationId": "RtcController_endRoom",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "End a WebRTC room session for all participants",
+        "tags": [
+          "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
     }
   },
   "info": {
