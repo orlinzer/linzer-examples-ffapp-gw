@@ -33,4 +33,44 @@ export class WellKnownController {
       return { keys: [] };
     }
   }
+
+  @Get('apple-app-site-association')
+  @Header('content-type', 'application/json; charset=utf-8')
+  @ApiOperation({ summary: 'iOS Universal Links and WebCredentials discovery manifest (TEC-019, FR-COMP-008)' })
+  @ApiResponse({ status: 200, description: 'Apple App Site Association JSON' })
+  appleAppSiteAssociation() {
+    return {
+      applinks: {
+        apps: [],
+        details: [
+          {
+            appID: 'TEAMID0001.com.linzerhub.app',
+            paths: ['/hub/*', '/workspaces/*', '/items/*', '/invite/*'],
+          },
+        ],
+      },
+      webcredentials: {
+        apps: ['TEAMID0001.com.linzerhub.app'],
+      },
+    };
+  }
+
+  @Get('assetlinks.json')
+  @Header('content-type', 'application/json; charset=utf-8')
+  @ApiOperation({ summary: 'Android App Links and Credential Manager Digital Asset Links (TEC-019, FR-COMP-008)' })
+  @ApiResponse({ status: 200, description: 'Android Digital Asset Links JSON array' })
+  assetLinksJson() {
+    return [
+      {
+        relation: ['delegate_permission/common.handle_all_urls', 'delegate_permission/common.get_login_creds'],
+        target: {
+          namespace: 'android_app',
+          package_name: 'com.linzerhub.app',
+          sha256_cert_fingerprints: [
+            '00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00',
+          ],
+        },
+      },
+    ];
+  }
 }

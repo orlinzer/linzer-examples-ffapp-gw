@@ -109,6 +109,36 @@
         ]
       }
     },
+    "/.well-known/apple-app-site-association": {
+      "get": {
+        "operationId": "WellKnownController_appleAppSiteAssociation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Apple App Site Association JSON"
+          }
+        },
+        "summary": "iOS Universal Links and WebCredentials discovery manifest (TEC-019, FR-COMP-008)",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    },
+    "/.well-known/assetlinks.json": {
+      "get": {
+        "operationId": "WellKnownController_assetLinksJson",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Android Digital Asset Links JSON array"
+          }
+        },
+        "summary": "Android App Links and Credential Manager Digital Asset Links (TEC-019, FR-COMP-008)",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    },
     "/ads.txt": {
       "get": {
         "operationId": "AdsPolicyController_adsTxt",
@@ -2985,6 +3015,121 @@
         "summary": "End a WebRTC room session for all participants",
         "tags": [
           "WebRTC Real-Time Rooms (Stage 7B)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/items/{id}/location": {
+      "post": {
+        "operationId": "ExtensionsController_tagLocation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tag workspace item with PostGIS coordinates (FR-UX-013, TEC-023)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/geo/nearby": {
+      "get": {
+        "operationId": "ExtensionsController_nearbyItems",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Run tenant-scoped PostGIS radius proximity query (FR-UX-013, TEC-023)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/calendar/ics": {
+      "post": {
+        "operationId": "ExtensionsController_calendarIcs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate RFC 5545 .ics calendar payload with RRULE expansion (FR-UX-014)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/voice/transcribe": {
+      "post": {
+        "operationId": "ExtensionsController_transcribeVoice",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Transcribe voice dictation or audio note (FR-UX-026, TEC-023)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
+        ]
+      }
+    },
+    "/api/v1/attribution/create": {
+      "post": {
+        "operationId": "ExtensionsController_createAttribution",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create deferred deep-link invite attribution token (FR-COMP-008)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
+        ]
+      }
+    },
+    "/api/v1/attribution/claim": {
+      "post": {
+        "operationId": "ExtensionsController_claimAttribution",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Idempotently claim deferred invite/referral attribution token on first launch (FR-COMP-008)",
+        "tags": [
+          "Native Extensions, Geo, Calendar & Attribution (Stage 8)"
         ]
       }
     }
