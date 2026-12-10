@@ -26,6 +26,12 @@ export class CsrfGuard implements CanActivate {
       return true;
     }
 
+    // Stateless signed external callbacks/unsubscribes authenticate via HMAC / signed tokens (NFR-SEC-013, FR-NOTF-003)
+    const rawUrl = req.url || '';
+    if (rawUrl.startsWith('/api/v1/webhooks/') || rawUrl.startsWith('/api/v1/unsubscribe/')) {
+      return true;
+    }
+
     // Explicit Bearer-token clients (Desktop / Mobile / API scripts) are immune to cookie CSRF
     const authHeader = req.headers.authorization;
     if (typeof authHeader === 'string' && authHeader.startsWith('Bearer ')) {

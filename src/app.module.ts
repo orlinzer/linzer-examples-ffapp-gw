@@ -3,6 +3,7 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerModule } from 'nestjs-pino';
 import { BL_CLIENT_CONFIG, BlClient } from './client/bl.client';
 import { GwProblemDetailsFilter } from './common/problem-details.filter';
+import { DeprecationInterceptor } from './common/deprecation.interceptor';
 import { RequestIdInterceptor } from './common/request-id.interceptor';
 import { parseGwEnv, type GwEnv } from './config/env.schema';
 import { AccountController } from './modules/auth/account.controller';
@@ -25,6 +26,7 @@ import {
 import { MetaController } from './modules/meta/meta.controller';
 import { AdminController } from './modules/admin/admin.controller';
 import { RealtimeController } from './modules/realtime/realtime.controller';
+import { Stage4Controller } from './modules/stage4/stage4.controller';
 import { GW_REALTIME_CONFIG, RealtimeService } from './modules/realtime/realtime.service';
 import { WellKnownController } from './modules/wellknown/wellknown.controller';
 import {
@@ -76,6 +78,7 @@ export class AppModule {
         WorkspaceController,
         AdminController,
         RealtimeController,
+        Stage4Controller,
       ],
       providers: [
         {
@@ -118,6 +121,7 @@ export class AppModule {
         RealtimeService,
         { provide: APP_GUARD, useClass: CsrfGuard },
         { provide: APP_GUARD, useClass: RateLimitGuard },
+        { provide: APP_INTERCEPTOR, useClass: DeprecationInterceptor },
         { provide: APP_FILTER, useClass: GwProblemDetailsFilter },
         { provide: APP_INTERCEPTOR, useClass: RequestIdInterceptor },
       ],

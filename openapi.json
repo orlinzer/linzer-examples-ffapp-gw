@@ -1480,6 +1480,662 @@
           "Realtime WebSocket & SSE"
         ]
       }
+    },
+    "/api/v1/consent": {
+      "get": {
+        "operationId": "Stage4Controller_getConsent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Read current cookie & privacy consent choices",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "put": {
+        "operationId": "Stage4Controller_upsertConsent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Persist granular cookie & tracking consent choices",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/legal/current": {
+      "get": {
+        "operationId": "Stage4Controller_getLegalCurrent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch active Terms of Service & Privacy Policy documents and acceptance state",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/legal/accept": {
+      "post": {
+        "operationId": "Stage4Controller_acceptLegal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept current legal document versions with audit record",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/licenses": {
+      "get": {
+        "operationId": "Stage4Controller_getLicenses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List open-source software attribution & SBOM entries",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "operationId": "Stage4Controller_createReport",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a UGC safety/abuse moderation report",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/users/{uid}/block": {
+      "post": {
+        "operationId": "Stage4Controller_blockUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Block a user from interactions",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "delete": {
+        "operationId": "Stage4Controller_unblockUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unblock a user",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/support/tickets": {
+      "post": {
+        "operationId": "Stage4Controller_createSupportTicket",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a support ticket with automatic trace_id & runtime metadata",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/faq": {
+      "get": {
+        "operationId": "Stage4Controller_searchFaq",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Search localized Help Center FAQ articles via PostgreSQL full-text search",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "operationId": "Stage4Controller_getPublicStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public platform status & incident history feed",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "Stage4Controller_listNotifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List persistent in-app notification inbox & unread badge count",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/notifications/{nid}": {
+      "patch": {
+        "operationId": "Stage4Controller_markNotificationRead",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark single notification read or unread",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "operationId": "Stage4Controller_markAllRead",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark all unread inbox notifications as read",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/notifications/preferences": {
+      "get": {
+        "operationId": "Stage4Controller_getNotifPrefs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get notification channel rules, quiet hours, and RFC 8058 unsubscribe URL",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "put": {
+        "operationId": "Stage4Controller_updateNotifPrefs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update notification channel rules, quiet hours, and marketing opt-out",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/push-tokens/vapid-public-key": {
+      "get": {
+        "operationId": "Stage4Controller_getVapidKey",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch runtime Web Push VAPID public key",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/push-tokens": {
+      "get": {
+        "operationId": "Stage4Controller_listPushTokens",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List registered device push tokens for authenticated user",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "post": {
+        "operationId": "Stage4Controller_registerPushToken",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Register Web Push (VAPID) / APNs / FCM token",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/push-tokens/{tid}": {
+      "delete": {
+        "operationId": "Stage4Controller_revokePushToken",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke a device push token",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/unsubscribe/{token}": {
+      "post": {
+        "operationId": "Stage4Controller_oneClickUnsubscribe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "RFC 8058 one-click email unsubscribe endpoint without authentication required",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/webhooks/email-bounce": {
+      "post": {
+        "operationId": "Stage4Controller_emailBounceWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Signed inbound email hard-bounce webhook with replay deduplication",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/webhooks/inbound": {
+      "post": {
+        "operationId": "Stage4Controller_inboundWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Signed inbound provider webhook with HMAC verification & replay deduplication",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/dev/simulators/push": {
+      "post": {
+        "operationId": "Stage4Controller_simPush",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dev-only push/channel fallback simulator (disabled in production)",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/dev/simulators/email-bounce": {
+      "post": {
+        "operationId": "Stage4Controller_simEmailBounce",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dev-only email hard-bounce simulator (disabled in production)",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/api-keys": {
+      "get": {
+        "operationId": "Stage4Controller_listApiKeys",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List scoped API keys for workspace",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "post": {
+        "operationId": "Stage4Controller_createApiKey",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create scoped revocable workspace API key",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/api-keys/{kid}": {
+      "delete": {
+        "operationId": "Stage4Controller_revokeApiKey",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke workspace API key",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/webhooks": {
+      "get": {
+        "operationId": "Stage4Controller_listWebhooks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List outbound webhooks for workspace",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "post": {
+        "operationId": "Stage4Controller_createWebhook",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create outbound SSRF-protected HMAC webhook",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/webhooks/{whid}": {
+      "patch": {
+        "operationId": "Stage4Controller_updateWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update outbound webhook configuration",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      },
+      "delete": {
+        "operationId": "Stage4Controller_deleteWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete outbound webhook",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation": {
+      "get": {
+        "operationId": "Stage4Controller_adminModeration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: list UGC moderation queue",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/{id}/resolve": {
+      "post": {
+        "operationId": "Stage4Controller_adminResolveModeration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: resolve or dismiss a UGC report",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/admin/dlq": {
+      "get": {
+        "operationId": "Stage4Controller_adminDlq",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: list failed dead-letter queue jobs",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/admin/dlq/{id}/replay": {
+      "post": {
+        "operationId": "Stage4Controller_adminReplayDlq",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: replay a failed DLQ job",
+        "tags": [
+          "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
     }
   },
   "info": {

@@ -75,7 +75,7 @@ export class BlClient implements OnModuleDestroy {
   }
 
   async forwardJson<T = unknown>(
-    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     path: string,
     opts?: {
       body?: unknown;
@@ -149,7 +149,7 @@ export class BlClient implements OnModuleDestroy {
   }
 
   private async request<T>(
-    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
     path: string,
     opts?: {
       schema?: z.ZodType<T>;
