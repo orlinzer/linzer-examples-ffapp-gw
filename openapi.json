@@ -94,6 +94,36 @@
         ]
       }
     },
+    "/ads.txt": {
+      "get": {
+        "operationId": "AdsPolicyController_adsTxt",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "ads.txt content"
+          }
+        },
+        "summary": "Authorized Digital Sellers declaration for web test ad inventory (TEC-019)",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    },
+    "/app-ads.txt": {
+      "get": {
+        "operationId": "AdsPolicyController_appAdsTxt",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "app-ads.txt content"
+          }
+        },
+        "summary": "Authorized Digital Sellers declaration for mobile app inventory (TEC-019)",
+        "tags": [
+          "WellKnown"
+        ]
+      }
+    },
     "/api/v1/auth/csrf": {
       "get": {
         "operationId": "AuthController_csrf",
@@ -2134,6 +2164,316 @@
         "summary": "System Admin: replay a failed DLQ job",
         "tags": [
           "Security, Notifications, Compliance & Support (Stage 4)"
+        ]
+      }
+    },
+    "/api/v1/billing/catalog": {
+      "get": {
+        "operationId": "BillingController_getCatalog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Fetch localized dynamic billing plans catalog & regional VAT metadata (FR-BILL-010)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/billing/plans": {
+      "get": {
+        "operationId": "BillingController_getPlans",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Alias for dynamic billing plans catalog (FR-BILL-010)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/billing/promo/validate": {
+      "post": {
+        "operationId": "BillingController_validatePromo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Validate promotional coupon code (FR-BILL-005)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/billing/preview": {
+      "post": {
+        "operationId": "BillingController_previewCheckout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Preview itemized checkout subtotal, promo discount, VAT/tax & cancellation terms (FR-BILL-004)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/billing/checkout": {
+      "post": {
+        "operationId": "BillingController_checkout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Execute workspace subscription checkout & synchronize entitlement (FR-BILL-001/002)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/billing/portal": {
+      "post": {
+        "operationId": "BillingController_portal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate Stripe portal & native OS subscription management URLs (FR-BILL-003)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/billing/restore": {
+      "post": {
+        "operationId": "BillingController_restore",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Restore purchases / reconcile store receipt against authoritative backend (FR-BILL-002/003)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/entitlements": {
+      "get": {
+        "operationId": "BillingController_getEntitlements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read authoritative cross-platform workspace entitlement & quota meters (ARC-007)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/workspaces/{wid}/usage": {
+      "get": {
+        "operationId": "BillingController_getUsage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read live workspace quota meters with 80%/100% flags (FR-BILL-007)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/referrals": {
+      "get": {
+        "operationId": "BillingController_getReferrals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Fetch user referral code and attribution reward summary (FR-BILL-005)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/referrals/attribute": {
+      "post": {
+        "operationId": "BillingController_attributeReferral",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Attribute referral idempotently once per referee account (FR-BILL-005)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/webhooks/stripe": {
+      "post": {
+        "operationId": "BillingController_stripeWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Signed & deduplicated Stripe billing webhook handler (FR-BILL-002/006/009)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/webhooks/apple": {
+      "post": {
+        "operationId": "BillingController_appleWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Signed & deduplicated App Store Server Notifications V2 handler (FR-BILL-009)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/webhooks/google-play": {
+      "post": {
+        "operationId": "BillingController_playWebhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Signed & deduplicated Google Play RTDN billing webhook handler (FR-BILL-009)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/ads/config": {
+      "get": {
+        "operationId": "BillingController_getAdConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Evaluate test ad unit visibility honoring Pro ad-free, CMP consent & COPPA/GDPR-K (FR-BILL-011/012)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/ads/ssv": {
+      "post": {
+        "operationId": "BillingController_verifyAdSsv",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Server-side verification (SSV) HMAC callback for rewarded test ads (FR-BILL-012)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/dev/simulators/billing-event": {
+      "post": {
+        "operationId": "BillingController_runBillingSim",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Dev-only billing lifecycle & quota simulator (returns 404 in production, TEC-003)",
+        "tags": [
+          "Billing, Quotas & Ad-Policy (Stage 5)"
         ]
       }
     }

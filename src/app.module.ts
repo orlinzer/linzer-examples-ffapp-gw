@@ -25,9 +25,11 @@ import {
 } from './modules/health/health.controller';
 import { MetaController } from './modules/meta/meta.controller';
 import { AdminController } from './modules/admin/admin.controller';
+import { BillingController } from './modules/billing/billing.controller';
 import { RealtimeController } from './modules/realtime/realtime.controller';
 import { Stage4Controller } from './modules/stage4/stage4.controller';
 import { GW_REALTIME_CONFIG, RealtimeService } from './modules/realtime/realtime.service';
+import { AdsPolicyController } from './modules/wellknown/ads-policy.controller';
 import { WellKnownController } from './modules/wellknown/wellknown.controller';
 import {
   GW_IDEMPOTENCY_STORE,
@@ -73,12 +75,14 @@ export class AppModule {
         HealthController,
         MetaController,
         WellKnownController,
+        AdsPolicyController,
         AuthController,
         AccountController,
         WorkspaceController,
         AdminController,
         RealtimeController,
         Stage4Controller,
+        BillingController,
       ],
       providers: [
         {

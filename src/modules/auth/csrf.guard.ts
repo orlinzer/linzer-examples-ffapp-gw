@@ -26,9 +26,13 @@ export class CsrfGuard implements CanActivate {
       return true;
     }
 
-    // Stateless signed external callbacks/unsubscribes authenticate via HMAC / signed tokens (NFR-SEC-013, FR-NOTF-003)
+    // Stateless signed external callbacks/unsubscribes authenticate via HMAC / signed tokens (NFR-SEC-013, FR-NOTF-003, FR-BILL-012)
     const rawUrl = req.url || '';
-    if (rawUrl.startsWith('/api/v1/webhooks/') || rawUrl.startsWith('/api/v1/unsubscribe/')) {
+    if (
+      rawUrl.startsWith('/api/v1/webhooks/') ||
+      rawUrl.startsWith('/api/v1/unsubscribe/') ||
+      rawUrl.startsWith('/api/v1/ads/ssv')
+    ) {
       return true;
     }
 
