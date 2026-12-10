@@ -10,6 +10,7 @@ export const GwEnvSchema = z.object({
   CORS_ALLOWED_ORIGINS: z
     .string()
     .default('https://localhost:8443,http://127.0.0.1:3000,http://127.0.0.1:5173'),
+  OTEL_EXPORTER_OTLP_ENDPOINT: z.string().optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 });
 

@@ -2,6 +2,7 @@ import { Module, type DynamicModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerModule } from 'nestjs-pino';
 import { BL_CLIENT_CONFIG, BlClient } from './client/bl.client';
+import { ClientVersionGuard } from './common/client-version.guard';
 import { GwProblemDetailsFilter } from './common/problem-details.filter';
 import { DeprecationInterceptor } from './common/deprecation.interceptor';
 import { RequestIdInterceptor } from './common/request-id.interceptor';
@@ -24,6 +25,13 @@ import {
   type RedisHealthPort,
 } from './modules/health/health.controller';
 import { MetaController } from './modules/meta/meta.controller';
+import {
+  GW_OTLP_ENDPOINT,
+  GwMetricsInterceptor,
+  GwMetricsService,
+  MetricsController,
+} from './modules/observability/metrics';
+import { OpsController } from './modules/ops/ops.controller';
 import { AdminController } from './modules/admin/admin.controller';
 import { BillingController } from './modules/billing/billing.controller';
 import { RealtimeController } from './modules/realtime/realtime.controller';
@@ -73,6 +81,7 @@ export class AppModule {
       ],
       controllers: [
         HealthController,
+        MetricsController,
         MetaController,
         WellKnownController,
         AdsPolicyController,
@@ -83,6 +92,7 @@ export class AppModule {
         RealtimeController,
         Stage4Controller,
         BillingController,
+        OpsController,
       ],
       providers: [
         {
@@ -116,6 +126,10 @@ export class AppModule {
           provide: GW_REALTIME_CONFIG,
           useValue: { redisUrl: env.REDIS_URL, nodeEnv: env.NODE_ENV },
         },
+        {
+          provide: GW_OTLP_ENDPOINT,
+          useValue: env.OTEL_EXPORTER_OTLP_ENDPOINT,
+        },
         ...(overrides?.jwksFetch
           ? [{ provide: JWKS_FETCH_PORT, useValue: overrides.jwksFetch }]
           : []),
@@ -123,8 +137,12 @@ export class AppModule {
         JwksVerifierService,
         IdempotencyInterceptor,
         RealtimeService,
+        GwMetricsService,
+        ClientVersionGuard,
+        { provide: APP_GUARD, useExisting: ClientVersionGuard },
         { provide: APP_GUARD, useClass: CsrfGuard },
         { provide: APP_GUARD, useClass: RateLimitGuard },
+        { provide: APP_INTERCEPTOR, useClass: GwMetricsInterceptor },
         { provide: APP_INTERCEPTOR, useClass: DeprecationInterceptor },
         { provide: APP_FILTER, useClass: GwProblemDetailsFilter },
         { provide: APP_INTERCEPTOR, useClass: RequestIdInterceptor },

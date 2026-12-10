@@ -34,6 +34,21 @@
         ]
       }
     },
+    "/metrics": {
+      "get": {
+        "operationId": "MetricsController_getMetrics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Prometheus metrics payload"
+          }
+        },
+        "summary": "Prometheus text metrics endpoint for Edge Gateway (NFR-OBS-001)",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
     "/api/v1/meta": {
       "get": {
         "operationId": "MetaController_getMeta",
@@ -2474,6 +2489,166 @@
         "summary": "Dev-only billing lifecycle & quota simulator (returns 404 in production, TEC-003)",
         "tags": [
           "Billing, Quotas & Ad-Policy (Stage 5)"
+        ]
+      }
+    },
+    "/api/v1/analytics/events": {
+      "post": {
+        "operationId": "OpsController_trackEvent",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ingest consent-gated, PII-scrubbed product analytics event (NFR-PRV-004)",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/replays": {
+      "post": {
+        "operationId": "OpsController_createReplay",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ingest consent-gated, PII-masked session replay segment (NFR-PRV-004)",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/flags": {
+      "get": {
+        "operationId": "OpsController_listFlags",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: list persisted feature flags and rollout percentages",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/flags/{key}": {
+      "patch": {
+        "operationId": "OpsController_updateFlag",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: update feature flag rollout/enabled status and invalidate cache",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/min-versions": {
+      "put": {
+        "operationId": "OpsController_updateMinVersions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: update minimum supported client versions for 426 force-update gate",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/analytics/summary": {
+      "get": {
+        "operationId": "OpsController_getAnalyticsSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: view aggregated analytics event summary",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/replays": {
+      "get": {
+        "operationId": "OpsController_listReplays",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: inspect PII-masked session replay metadata and sanitized events",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
+        ]
+      }
+    },
+    "/api/v1/admin/retention/run": {
+      "post": {
+        "operationId": "OpsController_runRetention",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "System Admin: run database retention cleanup job (NFR-PRV-003)",
+        "tags": [
+          "Operations, Flags, Analytics & Replays (Stage 6)"
         ]
       }
     }

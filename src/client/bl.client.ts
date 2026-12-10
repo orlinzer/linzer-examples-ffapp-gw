@@ -11,12 +11,14 @@ import {
 } from '@ffapp/contracts';
 import { Pool } from 'undici';
 import type { z } from 'zod';
+import { GwCircuitBreaker, type CircuitState } from '../common/circuit-breaker';
 
 export const BL_CLIENT_CONFIG = Symbol('BL_CLIENT_CONFIG');
 
 export interface BlClientConfig {
   baseUrl: string;
   internalToken: string;
+  circuitBreaker?: GwCircuitBreaker;
 }
 
 export interface InternalForwardContext {
@@ -34,6 +36,7 @@ export class BlClient implements OnModuleDestroy {
   private readonly pool: Pool;
   private readonly basePath: string;
   private readonly token: string;
+  private readonly circuitBreaker: GwCircuitBreaker;
 
   constructor(@Inject(BL_CLIENT_CONFIG) config: BlClientConfig) {
     const parsed = new URL(config.baseUrl);
@@ -43,6 +46,7 @@ export class BlClient implements OnModuleDestroy {
     });
     this.basePath = parsed.pathname.replace(/\/$/, '');
     this.token = config.internalToken;
+    this.circuitBreaker = config.circuitBreaker ?? new GwCircuitBreaker();
   }
 
   async getReadyz(traceCtx?: InternalForwardContext): Promise<ReadinessResponse> {
@@ -60,8 +64,17 @@ export class BlClient implements OnModuleDestroy {
     });
   }
 
-  async getConfig(traceCtx?: InternalForwardContext): Promise<PublicConfigResponse> {
-    return this.request('GET', '/internal/v1/config', {
+  getCircuitState(): CircuitState {
+    return this.circuitBreaker.getState();
+  }
+
+  getCircuitStateNumeric(): 0 | 1 | 2 {
+    return this.circuitBreaker.getNumericState();
+  }
+
+  async getConfig(traceCtx?: InternalForwardContext, subjectId?: string): Promise<PublicConfigResponse> {
+    const qs = subjectId ? `?subject_id=${encodeURIComponent(subjectId)}` : '';
+    return this.request('GET', `/internal/v1/config${qs}`, {
       schema: PublicConfigResponseSchema,
       ctx: traceCtx,
     });
@@ -99,6 +112,9 @@ export class BlClient implements OnModuleDestroy {
       ctx?: InternalForwardContext;
     },
   ): Promise<{ status: number; headers: Record<string, string | string[] | undefined>; buffer: Buffer }> {
+    if (!this.circuitBreaker.canAttempt()) {
+      throw new ServiceUnavailableException('Business logic circuit breaker is open.');
+    }
     try {
       const ctx = opts?.ctx;
       const headers: Record<string, string> = {
@@ -123,6 +139,11 @@ export class BlClient implements OnModuleDestroy {
 
       const arr = await res.body.arrayBuffer();
       const buffer = Buffer.from(arr);
+      if (res.statusCode >= 500) {
+        this.circuitBreaker.recordFailure();
+      } else {
+        this.circuitBreaker.recordSuccess();
+      }
       if (res.statusCode >= 400) {
         let parsedBody: unknown = null;
         try {
@@ -142,6 +163,7 @@ export class BlClient implements OnModuleDestroy {
       if (err instanceof HttpException) {
         throw err;
       }
+      this.circuitBreaker.recordFailure();
       throw new ServiceUnavailableException(
         err instanceof Error ? `Business logic unreachable: ${err.message}` : 'Business logic unreachable',
       );
@@ -159,6 +181,9 @@ export class BlClient implements OnModuleDestroy {
       allow503?: boolean;
     },
   ): Promise<T> {
+    if (!this.circuitBreaker.canAttempt()) {
+      throw new ServiceUnavailableException('Business logic circuit breaker is open.');
+    }
     try {
       const ctx = opts?.ctx;
       const headers: Record<string, string> = {
@@ -192,6 +217,12 @@ export class BlClient implements OnModuleDestroy {
       const text = await res.body.text();
       const parsedBody = text ? (JSON.parse(text) as unknown) : null;
 
+      if (res.statusCode >= 500 && !(opts?.allow503 && res.statusCode === 503)) {
+        this.circuitBreaker.recordFailure();
+      } else if (res.statusCode < 500) {
+        this.circuitBreaker.recordSuccess();
+      }
+
       if (res.statusCode >= 400 && !(opts?.allow503 && res.statusCode === 503)) {
         throw new HttpException(
           typeof parsedBody === 'object' && parsedBody !== null
@@ -206,6 +237,7 @@ export class BlClient implements OnModuleDestroy {
       if (err instanceof HttpException) {
         throw err;
       }
+      this.circuitBreaker.recordFailure();
       throw new ServiceUnavailableException(
         err instanceof Error ? `Business logic unreachable: ${err.message}` : 'Business logic unreachable',
       );
